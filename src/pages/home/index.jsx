@@ -38,10 +38,12 @@ const Home = () => {
         item.question.toLowerCase() === formData.get("text").toLowerCase(),
     )
 
+    console.log(response)
+
     let answer = "Sorry, Did not understand your query!"
 
     if (response) {
-      answer = response.answer
+      answer = response.response
     }
 
     setConversation({
