@@ -1,19 +1,11 @@
 import { GiHamburgerMenu } from "react-icons/gi"
 import ai from "../../assets/ai.png"
-import user from "../../assets/user.png"
 import InputBox from "../../components/input"
 import Button from "../../components/button"
-import { DefaultQuestionCard } from "../../components/cards"
+import { DefaultQuestionCard, MessageCard } from "../../components/cards"
 import { defaultQuestions } from "./config"
 import useSidebar from "../../store/useSidebar"
 import { useState } from "react"
-import {
-  FaRegThumbsDown,
-  FaRegThumbsUp,
-  FaThumbsDown,
-  FaThumbsUp,
-} from "react-icons/fa"
-import useModal from "../../store/useModal"
 import data from "../../data/sampleData.json"
 
 function getID() {
@@ -37,8 +29,6 @@ const Home = () => {
       (item) =>
         item.question.toLowerCase() === formData.get("text").toLowerCase(),
     )
-
-    console.log(response)
 
     let answer = "Sorry, Did not understand your query!"
 
@@ -65,6 +55,32 @@ const Home = () => {
       ],
     })
   }
+
+  const handleSave = () => {
+    const conversations =
+      JSON.parse(localStorage.getItem("conversations")) || []
+
+    const existConversation = conversations.find(
+      (item) => item.id === conversation.id,
+    )
+
+    if (existConversation) {
+      let newConversations = conversations.map((item) => {
+        if (item.id === conversation.id) {
+          return conversation
+        }
+        return item
+      })
+
+      localStorage.setItem("conversations", JSON.stringify(newConversations))
+    } else {
+      localStorage.setItem(
+        "conversations",
+        JSON.stringify([...conversations, conversation]),
+      )
+    }
+  }
+
   return (
     <div className="w-full h-full flex flex-col">
       <header className="flex flex-row gap-x-3.5 items-center mb-4">
@@ -96,7 +112,7 @@ const Home = () => {
           placeholder="Message Bot AI..."
         />
         <Button type="submit" title="Ask" />
-        <Button type="button" title="Save" />
+        <Button type="button" onClick={handleSave} title="Save" />
       </form>
     </div>
   )
@@ -147,74 +163,6 @@ const EmptyState = ({ setConversation }) => {
             onClick={() => handleClick(question)}
           />
         ))}
-      </div>
-    </div>
-  )
-}
-
-const MessageCard = ({ message, setConversation }) => {
-  const [rate, setRate] = useState("")
-  const { toggleModal, setIds } = useModal()
-
-  const handleRate = (value) => {
-    setRate(value)
-    toggleModal()
-    setConversation((prev) => {
-      const newMessages = prev.messages.map((msg) => {
-        if (msg.id === message.id) {
-          setIds(prev.id, msg.id)
-          return { ...msg, rate: value }
-        }
-        return msg
-      })
-      return { ...prev, messages: newMessages }
-    })
-  }
-
-  return (
-    <div className="shadow-card-shadow bg-secondary/13 rounded-[20px] p-4 flex flex-row items-start gap-x-5 w-full px-6">
-      <img
-        src={message.type === "Human" ? user : ai}
-        alt={message.type}
-        width={66}
-        height={66}
-      />
-      <div className="flex flex-col justify-between">
-        <div className="flex flex-col mb-4">
-          <span className="font-bold text-base font-ubuntu">
-            {message.type === "Human" ? "You" : "Soul AI"}
-          </span>
-          <p className="font-normal text-base font-opensans">{message.text}</p>
-        </div>
-        <div className="flex flex-row gap-x-5 items-center">
-          <div className="font-normal text-xs font-opensans text-[#0000009E]">
-            {message.date.toLocaleTimeString("en-US", {
-              hour: "numeric",
-              minute: "numeric",
-              hour12: true,
-            })}
-          </div>
-          {message.type === "Ai" && (
-            <div className="flex flex-row gap-x-3">
-              <div onClick={() => handleRate("like")}>
-                {(rate === "" || rate === "dislike") && (
-                  <FaRegThumbsUp size={16} className="cursor-pointer" />
-                )}
-                {rate === "like" && (
-                  <FaThumbsUp size={16} className="cursor-pointer" />
-                )}
-              </div>
-              <div onClick={() => handleRate("dislike")}>
-                {(rate === "" || rate === "like") && (
-                  <FaRegThumbsDown size={16} className="cursor-pointer" />
-                )}
-                {rate === "dislike" && (
-                  <FaThumbsDown size={16} className="cursor-pointer" />
-                )}
-              </div>
-            </div>
-          )}
-        </div>
       </div>
     </div>
   )

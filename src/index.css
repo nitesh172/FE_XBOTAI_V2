@@ -15,6 +15,11 @@
     #f9fafa 59%,
     #ede4ff 100%
   );
+  --background-image-conversation-card: linear-gradient(
+    90deg,
+    #bface2 0%,
+    #d7c7f4 100%
+  );
 
   --shadow-box-shadow: 0px 4px 10px 0px #00000026;
   --shadow-card-shadow: -4px 4px 15px 0px #0000001a;
@@ -38,7 +43,7 @@ body {
 .custom-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.77);
+  background: rgba(255, 255, 255, 0.57);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -49,8 +54,9 @@ body {
 .custom-modal {
   background: #f3f3f3;
   border-radius: 20px;
-  width: 520px;
+  width: 620px;
   max-width: 90%;
-  padding: 32px;
+  overflow: hidden;
   box-shadow: -4px 4px 10px 0px #00000040;
+  outline: none;
 }

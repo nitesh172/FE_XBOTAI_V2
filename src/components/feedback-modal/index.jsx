@@ -1,15 +1,44 @@
-import React from "react"
 import { TbBulbFilled } from "react-icons/tb"
-import useModal from "../../store/useModal"
+import { IoClose } from "react-icons/io5"
+import TextArea from "../text-area"
+import Button from "../button"
 
-const FeedbackModal = ({ close }) => {
-  const { conversationId, messageId } = useModal()
+const FeedbackModal = ({ close, setConversation, message }) => {
+  const handleSubmit = (e) => {
+    e.preventDefault()
+
+    const formData = new FormData(e.target)
+    const feedback = formData.get("feedback")
+
+    setConversation((prev) => {
+      const newMessages = prev.messages.map((msg) => {
+        if (msg.id === message.id) {
+          return { ...msg, feedback: feedback }
+        }
+        return msg
+      })
+      return { ...prev, messages: newMessages }
+    })
+    close()
+  }
+
   return (
-    <div className="flex flex-col gap-x-3.5">
-      <div>
-        <TbBulbFilled size={24} color="#000000" />
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-y-3.5 bg-[#FAF7FF] p-6"
+    >
+      <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row gap-x-4">
+          <TbBulbFilled size={24} color="#000000" />
+          <div className="font-opensans font-normal text-[22px]">
+            Provide Additional Feedback
+          </div>
+        </div>
+        <IoClose size={24} onClick={close} className="cursor-pointer" />
       </div>
-    </div>
+      <TextArea name="feedback" />
+      <Button title="Submit" type="submit" className="self-end" />
+    </form>
   )
 }
 
