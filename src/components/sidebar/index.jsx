@@ -2,12 +2,10 @@ import { FaRegEdit } from "react-icons/fa"
 import ai from "../../assets/ai.png"
 import Button from "../button"
 import useSidebar from "../../store/useSidebar"
-import { useNavigate } from "react-router"
+import { Link } from "react-router"
 
 const Sidebar = () => {
   const { isSidebarOpen, toggleSideBar } = useSidebar()
-
-  const navigate = useNavigate()
 
   return (
     <div
@@ -29,20 +27,18 @@ const Sidebar = () => {
           <div className="text-primary font-ubuntu font-normal text-[20px]">
             New Chat
           </div>
-          <FaRegEdit
-            onClick={() => navigate("/")}
-            size={24}
-            color="#000000"
-            className="cursor-pointer"
-          />
+          <Link to="/">
+            <FaRegEdit size={24} color="#000000" className="cursor-pointer" />
+          </Link>
         </div>
         <div className="px-4">
-          <Button
-            className="w-full"
-            onClick={() => navigate("/history")}
-            type="button"
-            title="Past Conversations"
-          />
+          <Link to="/history">
+            <Button
+              className="w-full"
+              type="button"
+              title="Past Conversations"
+            />
+          </Link>
         </div>
       </div>
     </div>
