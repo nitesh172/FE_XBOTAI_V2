@@ -3,10 +3,13 @@ import user from "../../../assets/user.png"
 
 const ConversationCard = ({ conversation }) => {
   return (
-    <div className="shadow-card-shadow bg-conversation-card rounded-[20px] p-4 flex flex-col gap-y-10.5 w-full px-6">
-      {conversation.messages.map((message, index) => (
-        <MessageCard key={`message-${index}`} message={message} />
-      ))}
+    <div className="shadow-card-shadow bg-conversation-card rounded-[20px] p-4 flex flex-col gap-y-4 w-full px-6">
+      {conversation.messages.map(
+        (message, index) =>
+          index < 2 && (
+            <MessageCard key={`message-${index}`} message={message} />
+          ),
+      )}
     </div>
   )
 }
